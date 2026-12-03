@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0E0F12">
+<title>Controle · Santa Prompter</title>
+<style>
+  :root { --bg:#0E0F12; --card:#1B1D23; --card2:#262932; --accent:#FF4A3D; --text:#F2F2F2; --muted:#9AA0A6; --ok:#1F6F43; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Roboto,sans-serif; padding:14px; padding-bottom:40px; user-select:none; }
+  h1 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 6px; letter-spacing:.04em; text-transform:uppercase; }
+  #title { font-size:20px; font-weight:700; margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #meta { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .bar { height:6px; background:var(--card2); border-radius:3px; overflow:hidden; margin-bottom:14px; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button { font:inherit; color:var(--text); background:var(--card2); border:0; border-radius:16px; padding:16px 10px; font-size:17px; font-weight:600; touch-action:manipulation; }
+  button:active { transform:scale(.97); filter:brightness(1.3); }
+  .big { grid-column:span 2; padding:26px 10px; font-size:22px; }
+  #play { background:var(--accent); padding:34px 10px; font-size:26px; }
+  #voice.on { background:var(--ok); }
+  .row3 { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:10px; margin-top:10px; align-items:center; }
+  .label { text-align:center; color:var(--muted); font-size:14px; }
+  section { margin-top:22px; }
+  .list button { display:block; width:100%; text-align:left; margin-bottom:8px; font-weight:500; background:var(--card); }
+  .list button.cur { outline:2px solid var(--accent); }
+  input, textarea { width:100%; font:inherit; color:var(--text); background:var(--card); border:1px solid var(--card2); border-radius:12px; padding:12px; margin-bottom:8px; user-select:text; }
+  textarea { min-height:160px; resize:vertical; }
+  #status { position:fixed; left:0; right:0; bottom:0; padding:8px; text-align:center; font-size:13px; background:#000c; color:var(--muted); }
+  #status.err { color:#fff; background:#a12; }
+</style>
+</head>
+<body>
+  <h1>Santa Prompter · Controle</h1>
+  <div id="title">Conectando…</div>
+  <div id="meta">&nbsp;</div>
+  <div class="bar"><div id="prog"></div></div>
+
+  <div class="grid">
+    <button onclick="cmd('prev')">⏮ Roteiro anterior</button>
+    <button onclick="cmd('next')">Próximo roteiro ⏭</button>
+    <button class="big" onclick="cmd('back')">▲ Voltar</button>
+    <button class="big" id="play" onclick="cmd('play')">▶ Play</button>
+    <button class="big" onclick="cmd('fwd')">▼ Avançar</button>
+  </div>
+
+  <div class="row3">
+    <button onclick="cmd('slower')">− Lento</button>
+    <div class="label" id="speed">—</div>
+    <button onclick="cmd('faster')">+ Rápido</button>
+  </div>
+  <div class="row3">
+    <button onclick="cmd('smaller')">A−</button>
+    <div class="label" id="size">Fonte —</div>
+    <button onclick="cmd('bigger')">A+</button>
+  </div>
+  <div class="grid" style="margin-top:10px">
+    <button onclick="cmd('top')">⇅ Início</button>
+    <button id="voice" onclick="cmd('voice')">🎙 Voz</button>
+  </div>
+
+  <section>
+    <h1>Roteiros</h1>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section>
+    <h1>Enviar novo texto</h1>
+    <input id="newTitle" placeholder="Título (opcional)">
+    <textarea id="newText" placeholder="Cole aqui o texto. Ele vai direto para o teleprompter."></textarea>
+    <button style="width:100%" onclick="send()">Enviar e abrir no teleprompter</button>
+  </section>
+
+  <div id="status">Conectando…</div>
+
+<script>
+  const base = location.pathname.replace(/\/+$/, '');
+  let lastList = '';
+  const $ = id => document.getElementById(id);
+
+  function render(s) {
+    if (!s || s.title === undefined) return;
+    $('title').textContent = s.title;
+    $('meta').textContent = (s.index + 1) + ' de ' + s.count + ' · ' + s.elapsed + ' / ~' + s.total + (s.playing ? ' · rodando' : ' · pausado');
+    $('prog').style.width = Math.round((s.progress || 0) * 100) + '%';
+    $('play').textContent = s.playing ? '❚❚ Pausar' : '▶ Play';
+    $('speed').textContent = s.speed;
+    $('size').textContent = 'Fonte ' + s.size;
+    $('voice').textContent = s.voice ? '🎙 Voz: ON' : '🎙 Voz: OFF';
+    $('voice').classList.toggle('on', !!s.voice);
+    const key = JSON.stringify(s.scripts) + '|' + s.index;
+    if (key !== lastList) {
+      lastList = key;
+      const box = $('list');
+      box.innerHTML = '';
+      (s.scripts || []).forEach((t, i) => {
+        const b = document.createElement('button');
+        b.textContent = (i + 1) + '. ' + t;
+        if (i === s.index) b.className = 'cur';
+        b.onclick = () => cmd('open', i);
+        box.appendChild(b);
+      });
+    }
+    const st = $('status');
+    st.textContent = 'Conectado';
+    st.className = '';
+  }
+
+  function offline() {
+    const st = $('status');
+    st.textContent = 'Sem conexão com o teleprompter — confira o Wi-Fi e se o app está aberto';
+    st.className = 'err';
+  }
+
+  async function cmd(a, v) {
+    if (navigator.vibrate) navigator.vibrate(15);
+    try {
+      const r = await fetch(base + '/cmd?a=' + a + (v !== undefined ? '&v=' + encodeURIComponent(v) : ''), { cache: 'no-store' });
+      render(await r.json());
+    } catch (e) { offline(); }
+  }
+
+  async function poll() {
+    try {
+      const r = await fetch(base + '/status', { cache: 'no-store' });
+      render(await r.json());
+    } catch (e) { offline(); }
+    setTimeout(poll, 700);
+  }
+
+  async function send() {
+    const text = $('newText').value;
+    if (!text.trim()) return;
+    try {
+      const r = await fetch(base + '/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ title: $('newTitle').value, text })
+      });
+      render(await r.json());
+      $('newText').value = '';
+      $('newTitle').value = '';
+    } catch (e) { offline(); }
+  }
+
+  // teclado do computador também funciona como controle
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+    const map = { ' ': 'play', ArrowDown: 'fwd', PageDown: 'fwd', ArrowRight: 'fwd', ArrowUp: 'back', PageUp: 'back', ArrowLeft: 'back', n: 'next', p: 'prev', '+': 'faster', '=': 'faster', '-': 'slower', v: 'voice', h: 'top' };
+    const a = map[e.key];
+    if (a) { e.preventDefault(); cmd(a); }
+  });
+
+  poll();
+</script>
+</body>
+</html>

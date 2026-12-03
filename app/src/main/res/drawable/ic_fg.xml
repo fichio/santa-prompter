@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone Santa Prompter: auréola dourada com um T de texto dentro -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillType="evenOdd" android:fillColor="#2EF7C843" android:pathData="M22.6,54a31.4,25.9 0 1,0 62.8,0a31.4,25.9 0 1,0 -62.8,0z M23.5,54a30.5,25 0 1,0 61,0a30.5,25 0 1,0 -61,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#25F7C843" android:pathData="M21.7,54a32.3,26.8 0 1,0 64.6,0a32.3,26.8 0 1,0 -64.6,0z M22.6,54a31.4,25.9 0 1,0 62.8,0a31.4,25.9 0 1,0 -62.8,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#1DF7C843" android:pathData="M20.8,54a33.2,27.7 0 1,0 66.4,0a33.2,27.7 0 1,0 -66.4,0z M21.7,54a32.3,26.8 0 1,0 64.6,0a32.3,26.8 0 1,0 -64.6,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#16F7C843" android:pathData="M19.9,54a34.1,28.6 0 1,0 68.2,0a34.1,28.6 0 1,0 -68.2,0z M20.8,54a33.2,27.7 0 1,0 66.4,0a33.2,27.7 0 1,0 -66.4,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#11F7C843" android:pathData="M19,54a35,29.5 0 1,0 70,0a35,29.5 0 1,0 -70,0z M19.9,54a34.1,28.6 0 1,0 68.2,0a34.1,28.6 0 1,0 -68.2,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#0BF7C843" android:pathData="M18.1,54a35.9,30.4 0 1,0 71.8,0a35.9,30.4 0 1,0 -71.8,0z M19,54a35,29.5 0 1,0 70,0a35,29.5 0 1,0 -70,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#07F7C843" android:pathData="M17.2,54a36.8,31.3 0 1,0 73.6,0a36.8,31.3 0 1,0 -73.6,0z M18.1,54a35.9,30.4 0 1,0 71.8,0a35.9,30.4 0 1,0 -71.8,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#04F7C843" android:pathData="M16.3,54a37.7,32.2 0 1,0 75.4,0a37.7,32.2 0 1,0 -75.4,0z M17.2,54a36.8,31.3 0 1,0 73.6,0a36.8,31.3 0 1,0 -73.6,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#02F7C843" android:pathData="M15.4,54a38.6,33.1 0 1,0 77.2,0a38.6,33.1 0 1,0 -77.2,0z M16.3,54a37.7,32.2 0 1,0 75.4,0a37.7,32.2 0 1,0 -75.4,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#00F7C843" android:pathData="M14.5,54a39.5,34 0 1,0 79,0a39.5,34 0 1,0 -79,0z M15.4,54a38.6,33.1 0 1,0 77.2,0a38.6,33.1 0 1,0 -77.2,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#22F7C843" android:pathData="M28,54a26,20.5 0 1,0 52,0a26,20.5 0 1,0 -52,0z M29,54a25,19.5 0 1,0 50,0a25,19.5 0 1,0 -50,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#17F7C843" android:pathData="M29,54a25,19.5 0 1,0 50,0a25,19.5 0 1,0 -50,0z M30,54a24,18.5 0 1,0 48,0a24,18.5 0 1,0 -48,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#0FF7C843" android:pathData="M30,54a24,18.5 0 1,0 48,0a24,18.5 0 1,0 -48,0z M31,54a23,17.5 0 1,0 46,0a23,17.5 0 1,0 -46,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#08F7C843" android:pathData="M31,54a23,17.5 0 1,0 46,0a23,17.5 0 1,0 -46,0z M32,54a22,16.5 0 1,0 44,0a22,16.5 0 1,0 -44,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#04F7C843" android:pathData="M32,54a22,16.5 0 1,0 44,0a22,16.5 0 1,0 -44,0z M33,54a21,15.5 0 1,0 42,0a21,15.5 0 1,0 -42,0z" />
+    <path android:fillType="evenOdd" android:fillColor="#01F7C843" android:pathData="M33,54a21,15.5 0 1,0 42,0a21,15.5 0 1,0 -42,0z M34,54a20,14.5 0 1,0 40,0a20,14.5 0 1,0 -40,0z" />
+    <path android:fillType="evenOdd" android:pathData="M23.5,54a30.5,25 0 1,0 61,0a30.5,25 0 1,0 -61,0z M28,54a26,20.5 0 1,0 52,0a26,20.5 0 1,0 -52,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="29" android:endX="54" android:endY="79">
+                <item android:offset="0" android:color="#FFFFF4C2" />
+                <item android:offset="0.4" android:color="#FFF9CC4A" />
+                <item android:offset="1" android:color="#FFC07A0C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M43,41h22v6h-7.8v20.5h-6.4v-20.5h-7.8z" />
+</vector>
